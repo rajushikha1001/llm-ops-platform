@@ -1,9 +1,10 @@
-from transformers import AutoModelForCasualLM, AutoTokenizer, pipeline
+from transformers import AutoModelForCausalLM, AutoTokenizer, pipeline
+
 
 MODEL_NAME = "gpt2"
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-model = AutoModelForCasualLM.from_pretrained(MODEL_NAME)
+model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
 
 generator = pipeline(
     "text-generation",
@@ -13,4 +14,3 @@ generator = pipeline(
 
 def run_inference(prompt: str):
     return generator(prompt, max_length=150)[0]["generated_text"]
-    

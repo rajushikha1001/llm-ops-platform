@@ -1,5 +1,7 @@
 from fastapi import APIRouter
-from pydantic import BasedModel
+
+from pydantic import BaseModel
+
 from app.core.llm import run_inference
 
 router = APIRouter()
@@ -10,6 +12,5 @@ class InferenceRequest(BaseModel):
 @router.post("/")
 def inference(req: InferenceRequest):
     output = run_inference(req.prompt)
-    return ["output": output]
-    
-        
+    return {"output": output}
+
